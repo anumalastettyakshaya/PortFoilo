@@ -14,6 +14,7 @@
   --amber: #ffc65c;
   --mint: #5eead4;
   --sky: #6cb8ff;
+  --lime: #c6f26b;
 
   --ink: #14141b;
   --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
@@ -225,6 +226,7 @@ button { font: inherit; color: inherit; }
 .rows.in .row:nth-child(3) { transition-delay: 0.16s; }
 .rows.in .row:nth-child(4) { transition-delay: 0.24s; }
 .rows.in .row:nth-child(5) { transition-delay: 0.32s; }
+.rows.in .row:nth-child(6) { transition-delay: 0.4s; }
 .row::before { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease); }
 .row:hover::before, .row.open::before { transform: scaleX(1); }
 .row:hover, .row.open { border-color: transparent; }
@@ -255,8 +257,12 @@ button { font: inherit; color: inherit; }
 .row.open .row-body > div { padding-bottom: 1.8rem; }
 .row-body p { max-width: 62ch; font-size: 1.05rem; line-height: 1.55; opacity: 0; transform: translateY(12px); transition: opacity 0.5s 0.12s, transform 0.6s 0.12s var(--ease); }
 .row-body .row-note { margin-top: 0.7rem; font-weight: 600; }
-.row-body .tags { opacity: 0; transition: opacity 0.5s 0.22s; }
-.row.open .row-body p, .row.open .row-body .tags { opacity: 1; transform: none; }
+.row-body .tags, .row-body .row-links { opacity: 0; transition: opacity 0.5s 0.22s; }
+.row.open .row-body p, .row.open .row-body .tags, .row.open .row-body .row-links { opacity: 1; transform: none; }
+
+.row-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+.row-links a { padding: 0.5rem 1.2rem; border-radius: 999px; background: var(--ink); color: var(--c); font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: transform 0.3s var(--ease); }
+.row-links a:hover { transform: translateY(-3px); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.1rem; }
 .tags span { font-size: 0.82rem; font-weight: 500; padding: 0.22rem 0.75rem; border-radius: 999px; border: 1px solid rgba(20, 20, 27, 0.4); }
@@ -347,5 +353,5 @@ button { font: inherit; color: inherit; }
   .js .ch { transform: none; }
   .js .rows:not(.in) .row { opacity: 1; transform: none; }
   .statement .w { color: var(--text); }
-  .row-body p, .row-body .tags { opacity: 1; transform: none; }
+  .row-body p, .row-body .tags, .row-body .row-links { opacity: 1; transform: none; }
 }
